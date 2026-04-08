@@ -1,0 +1,245 @@
+export default function EALParentToolkitApp() {
+  const resources = [
+    {
+      title: "Create an English-rich routine",
+      type: "Article",
+      level: "Beginner",
+      summary: "Simple ways to add English into daily life without making home feel like school.",
+      content:
+        "Use short, repeatable routines: greeting your child in English, naming foods at dinner, asking one simple question before bed, and reading a short English text together 3–4 times a week."
+    },
+    {
+      title: "How to support reading at home",
+      type: "Video",
+      level: "All",
+      summary: "Practical support for parents who are not confident English speakers.",
+      content:
+        "You do not need perfect English. Ask your child to point, repeat, and explain pictures. Praise effort. Use home language to discuss meaning, then return to a few English key words."
+    },
+    {
+      title: "Talk more during everyday moments",
+      type: "Tip Sheet",
+      level: "Beginner",
+      summary: "Turn meals, shopping, and bedtime into language practice.",
+      content:
+        "Ask questions like: What do you see? What do you need? Which one do you like? Why? Encourage full answers with sentence starters."
+    }
+  ];
+
+  const activities = [
+    {
+      name: "Picture Talk",
+      skill: "Speaking",
+      instructions: "Look at a picture together. Ask: What is this? What is happening? What color is it?",
+      sentenceFrame: "I see a ____. / The ____ is ____."
+    },
+    {
+      name: "Word Hunt",
+      skill: "Vocabulary",
+      instructions: "Choose a topic like kitchen, school, or animals. Find 5 objects and say their names in English.",
+      sentenceFrame: "This is a ____. / I found a ____."
+    },
+    {
+      name: "Would You Rather?",
+      skill: "Conversation",
+      instructions: "Ask fun choice questions and encourage your child to explain why.",
+      sentenceFrame: "I would rather ____, because ____."
+    },
+    {
+      name: "Quick Quiz",
+      skill: "Review",
+      instructions: "Review 5 words from the week. Ask your child to say, point to, or use each word in a sentence.",
+      sentenceFrame: "My word is ____. It means ____."
+    }
+  ];
+
+  const phraseBank = [
+    { english: "Please say it again.", chinese: "请再说一遍。", korean: "다시 말해 주세요." },
+    { english: "Can you show me?", chinese: "你能给我看吗？", korean: "보여 줄 수 있니?" },
+    { english: "Let’s read together.", chinese: "我们一起读吧。", korean: "같이 읽자." },
+    { english: "Good job trying.", chinese: "你愿意尝试，做得很好。", korean: "해보려는 게 정말 잘했어." },
+    { english: "What do you notice?", chinese: "你注意到了什么？", korean: "무엇이 보여?" }
+  ];
+
+  const tabs = ["Home", "Resources", "Activities", "Translation"];
+  const [activeTab, setActiveTab] = React.useState("Home");
+  const [homeLanguage, setHomeLanguage] = React.useState("Chinese");
+  const [search, setSearch] = React.useState("");
+
+  const filteredResources = resources.filter(
+    (r) =>
+      r.title.toLowerCase().includes(search.toLowerCase()) ||
+      r.summary.toLowerCase().includes(search.toLowerCase()) ||
+      r.type.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const filteredActivities = activities.filter(
+    (a) =>
+      a.name.toLowerCase().includes(search.toLowerCase()) ||
+      a.skill.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const getTranslation = (item) => {
+    if (homeLanguage === "Chinese") return item.chinese;
+    if (homeLanguage === "Korean") return item.korean;
+    return item.english;
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 p-4 md:p-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-8 rounded-3xl bg-white shadow-sm border p-6 md:p-8">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <p className="text-sm uppercase tracking-wide text-slate-500 mb-2">Parent Support Toolkit</p>
+              <h1 className="text-3xl md:text-4xl font-bold">Support English at Home</h1>
+              <p className="mt-3 text-slate-600 max-w-2xl">
+                A simple web app for families of multilingual learners. Parents can explore practical tips,
+                play language games, and use translated support phrases.
+              </p>
+            </div>
+            <div className="bg-slate-100 rounded-2xl p-4 w-full md:w-72">
+              <label className="block text-sm font-medium mb-2">Home language</label>
+              <select
+                value={homeLanguage}
+                onChange={(e) => setHomeLanguage(e.target.value)}
+                className="w-full rounded-xl border px-3 py-2 bg-white"
+              >
+                <option>Chinese</option>
+                <option>Korean</option>
+                <option>English</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2 mb-6">
+          {tabs.map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`px-4 py-2 rounded-2xl border transition ${
+                activeTab === tab
+                  ? "bg-slate-900 text-white border-slate-900"
+                  : "bg-white text-slate-700 border-slate-200"
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+
+        {(activeTab === "Resources" || activeTab === "Activities") && (
+          <div className="mb-6">
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search resources or activities"
+              className="w-full rounded-2xl border bg-white px-4 py-3 shadow-sm"
+            />
+          </div>
+        )}
+
+        {activeTab === "Home" && (
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="md:col-span-2 rounded-3xl bg-white border shadow-sm p-6">
+              <h2 className="text-2xl font-semibold mb-3">Welcome, families</h2>
+              <p className="text-slate-600 mb-4">
+                You do not need to be a fluent English speaker to help your child. The most important things are
+                consistency, encouragement, and small daily routines.
+              </p>
+              <div className="grid sm:grid-cols-3 gap-4 mt-6">
+                <div className="rounded-2xl bg-slate-50 border p-4">
+                  <h3 className="font-semibold mb-2">Resources</h3>
+                  <p className="text-sm text-slate-600">Short articles, videos, and parent-friendly guidance.</p>
+                </div>
+                <div className="rounded-2xl bg-slate-50 border p-4">
+                  <h3 className="font-semibold mb-2">Activities</h3>
+                  <p className="text-sm text-slate-600">Easy speaking and vocabulary games for home use.</p>
+                </div>
+                <div className="rounded-2xl bg-slate-50 border p-4">
+                  <h3 className="font-semibold mb-2">Translation</h3>
+                  <p className="text-sm text-slate-600">Key support phrases in the family’s home language.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-3xl bg-white border shadow-sm p-6">
+              <h2 className="text-xl font-semibold mb-3">Try this tonight</h2>
+              <ul className="space-y-3 text-sm text-slate-700">
+                <li className="border rounded-2xl p-3">Ask your child to name 3 objects in the room in English.</li>
+                <li className="border rounded-2xl p-3">Read one short page together and talk about the picture.</li>
+                <li className="border rounded-2xl p-3">Use one sentence starter: <strong>I see...</strong></li>
+              </ul>
+            </div>
+          </div>
+        )}
+
+        {activeTab === "Resources" && (
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {filteredResources.map((resource) => (
+              <div key={resource.title} className="rounded-3xl bg-white border shadow-sm p-6">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs uppercase tracking-wide text-slate-500">{resource.type}</span>
+                  <span className="text-xs rounded-full bg-slate-100 px-3 py-1">{resource.level}</span>
+                </div>
+                <h3 className="text-xl font-semibold mb-2">{resource.title}</h3>
+                <p className="text-slate-600 mb-4">{resource.summary}</p>
+                <p className="text-sm text-slate-700">{resource.content}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {activeTab === "Activities" && (
+          <div className="grid md:grid-cols-2 gap-6">
+            {filteredActivities.map((activity) => (
+              <div key={activity.name} className="rounded-3xl bg-white border shadow-sm p-6">
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="text-xl font-semibold">{activity.name}</h3>
+                  <span className="text-xs rounded-full bg-slate-100 px-3 py-1">{activity.skill}</span>
+                </div>
+                <p className="text-slate-700 mb-3">{activity.instructions}</p>
+                <div className="rounded-2xl bg-slate-50 border p-4 text-sm">
+                  <p className="font-medium mb-1">Sentence frame</p>
+                  <p>{activity.sentenceFrame}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {activeTab === "Translation" && (
+          <div className="rounded-3xl bg-white border shadow-sm p-6">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+              <div>
+                <h2 className="text-2xl font-semibold">Helpful Parent Phrases</h2>
+                <p className="text-slate-600 mt-2">Key phrases parents can use during reading, homework, and conversation time.</p>
+              </div>
+              <div className="rounded-2xl bg-slate-100 px-4 py-2 text-sm">
+                Showing: <strong>{homeLanguage}</strong>
+              </div>
+            </div>
+
+            <div className="grid gap-4">
+              {phraseBank.map((item) => (
+                <div key={item.english} className="rounded-2xl border p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                  <div>
+                    <p className="font-semibold">{item.english}</p>
+                    <p className="text-slate-600 mt-1">{getTranslation(item)}</p>
+                  </div>
+                  <button
+                    onClick={() => navigator.clipboard.writeText(`${item.english} — ${getTranslation(item)}`)}
+                    className="px-4 py-2 rounded-2xl border bg-slate-50 hover:bg-slate-100"
+                  >
+                    Copy
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

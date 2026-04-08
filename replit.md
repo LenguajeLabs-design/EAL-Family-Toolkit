@@ -16,6 +16,16 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### EAL Family Toolkit (`artifacts/eal-family-toolkit`)
+- Frontend-only React + Vite app at `/`
+- A parent toolkit for multilingual families to support English at home
+- Four sections: Home, Resources, Activities, Translation
+- Home language switching: Chinese, Korean, English
+- All data is hardcoded in `src/data/content.ts`
+- Warm, family-friendly design with Nunito font and orange primary color
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
